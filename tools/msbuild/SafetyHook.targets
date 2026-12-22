@@ -13,7 +13,7 @@
       <AdditionalDependencies>$(SafetyHookBuild)\lib\safetyhook.lib;$(SafetyHookBuild)\lib\Zydis.lib;$(SafetyHookBuild)\lib\Zycore.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
-  <Target Name="BuildSafetyHook" BeforeTargets="ClCompile">
+  <Target Name="BuildSafetyHook" BeforeTargets="ClCompile" Condition="!Exists('$(SafetyHookBuild)\lib\safetyhook.lib')">
     <Exec Command="&quot;$(MSBuildThisFileDirectory)build-safetyhook.bat&quot; $(SafetyHookConfiguration)" />
   </Target>
 </Project>

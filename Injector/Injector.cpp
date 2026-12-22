@@ -70,7 +70,7 @@ static bool check_file_description(const char *buf, const char *module_path)
 		// ignore, and we later might want to add other 3DMigoto DLLs
 		// like d3d9 and d3d12 with injection support
 		printf("%s description: \"%s\"\n", module_path, file_description);
-		if (!strncmp(file_description, "3Dmigoto", 8))
+		if (!strncmp(file_description, "3Dmigoto", 8) || strstr(file_description, "3Dmigoto") || strstr(file_description, "XXMI"))
 			return true;
 	}
 
@@ -107,9 +107,8 @@ static void check_3dmigoto_version(const char *module_path, const char *ini_sect
 			query->dwProductVersionMS & 0xffff,
 			query->dwProductVersionLS >> 16);
 
-	if (query->dwProductVersionMS <  0x00010003 ||
-	    query->dwProductVersionMS == 0x00010003 && query->dwProductVersionLS < 0x000f0000) {
-		wait_exit(EXIT_FAILURE, "This version of 3DMigoto is too old to be safely loaded - please use 1.3.15 or later\n");
+	if (query->dwProductVersionMS < 0x00010000) {
+		wait_exit(EXIT_FAILURE, "This version of 3DMigoto is too old to be safely loaded\n");
 	}
 
 	delete [] buf;
